@@ -30,11 +30,30 @@ namespace AVLacasa.Application.Models
 
     #endregion
 
+    #region Country
+
+    public class Country_Request : BaseEntity
+    {
+        public string? CountryName { get; set; }
+
+        public bool? IsActive { get; set; }
+    }
+
+    public class Country_Response : BaseResponseEntity
+    {
+        public string? CountryName { get; set; }
+
+        public bool? IsActive { get; set; }
+    }
+
+    #endregion
+
     #region State
 
     public class State_Request : BaseEntity
     {
         public string? StateName { get; set; }
+        public string? StateCode { get; set; }
 
         public bool? IsActive { get; set; }
     }
@@ -42,6 +61,7 @@ namespace AVLacasa.Application.Models
     public class State_Response : BaseResponseEntity
     {
         public string? StateName { get; set; }
+        public string? StateCode { get; set; }
 
         public bool? IsActive { get; set; }
     }
@@ -160,38 +180,32 @@ namespace AVLacasa.Application.Models
 
     public class Territories_Request : BaseEntity
     {
+        public int? CountryId { get; set; }
         public int? StateId { get; set; }
-
         public int? DistrictId { get; set; }
-
         public int? CityId { get; set; }
-
         public bool? IsActive { get; set; }
     }
 
     public class Territories_Response : BaseResponseEntity
     {
+        public int? CountryId { get; set; }
+        public string? CountryName { get; set; }
         public int? StateId { get; set; }
-
         public string? StateName { get; set; }
-
+        public string? StateCode { get; set; }
         public int? DistrictId { get; set; }
-
         public string? DistrictName { get; set; }
-
         public int? CityId { get; set; }
-
         public string? CityName { get; set; }
-
         public bool? IsActive { get; set; }
     }
 
     public class Territories_State_Dist_City_Search
     {
+        public int? CountryId { get; set; }
         public int? StateId { get; set; }
-
         public int? DistrictId { get; set; }
-
         public int? CityId { get; set; }
     }
 

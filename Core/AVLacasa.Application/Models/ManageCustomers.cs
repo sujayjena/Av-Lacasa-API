@@ -130,6 +130,94 @@ namespace AVLacasa.Application.Models
     }
     #endregion
 
+    #region Quotation
+    public class Quotation_Search : BaseSearchEntity
+    {
+        public int? StatusId { get; set; }
+    }
+    public class Quotation_Request : BaseEntity
+    {
+        public Quotation_Request()
+        {
+            QuotationProducts = new List<QuotationProduct_Request>();
+        }
+        public int? CustomerId { get; set; }
+        public DateTime? QuotationDate { get; set; }
+        public decimal? SubTotal { get; set; }
+        public int? Tax1Id { get; set; }
+        public decimal? TaxValue1 { get; set; }
+        public int? Tax2Id { get; set; }
+        public decimal? TaxValue2 { get; set; }
+        public decimal? TotalTaxAmount { get; set; }
+        public decimal? FreightCharge { get; set; }
+        public decimal? Total { get; set; }
+
+        [DefaultValue(1)]
+        public int? StatusId { get; set; }
+        public List<QuotationProduct_Request> QuotationProducts { get; set; }
+    }
+    public class QuotationList_Response : BaseResponseEntity
+    {
+        public string? QuotationNo { get; set; }
+        public int? CustomerId { get; set; }
+        public string? CustomerName { get; set; }
+        public string? MobileNumber { get; set; }
+        public DateTime? QuotationDate { get; set; }
+        public int? StatusId { get; set; }
+        public string? StatusName { get; set; }
+    }
+    public class Quotation_Response : BaseResponseEntity
+    {
+        public Quotation_Response()
+        {
+            QuotationProducts = new List<QuotationProduct_Response>();
+        }
+        public int? CustomerId { get; set; }
+        public string? CustomerName { get; set; }
+        public string? MobileNumber { get; set; }
+        public string? QuotationNo { get; set; }
+        public DateTime? QuotationDate { get; set; }
+        public decimal? SubTotal { get; set; }
+        public int? Tax1Id { get; set; }
+        public string? TaxName1 { get; set; }
+        public decimal? TaxValue1 { get; set; }
+        public int? Tax2Id { get; set; }
+        public string? TaxName2 { get; set; }
+        public decimal? TaxValue2 { get; set; }
+        public decimal? TotalTaxAmount { get; set; }
+        public decimal? FreightCharge { get; set; }
+        public decimal? Total { get; set; }
+        public int? StatusId { get; set; }
+        public string? StatusName { get; set; }
+        public List<QuotationProduct_Response> QuotationProducts { get; set; }
+    }
+    public class QuotationProduct_Request : BaseEntity
+    {
+        [JsonIgnore]
+        public int? QuotationId { get; set; }
+        public int? ProductId { get; set; }
+        public int? ProductCategoryId { get; set; }
+        public decimal? Quantity { get; set; }
+        public decimal? Rate { get; set; }
+        public decimal? Amount { get; set; }
+    }
+    public class QuotationProduct_Response : BaseResponseEntity
+    {
+        [JsonIgnore]
+        public int? QuotationId { get; set; }
+        public int? ProductId { get; set; }
+        public string? ModelNumber { get; set; }
+        public int? ProductCategoryId { get; set; }
+        public string? ProductCategoryName { get; set; }
+        public int? ThicknessId { get; set; }
+        public string? ThicknessName { get; set; }
+        public string? BowlSize { get; set; }
+        public decimal? Quantity { get; set; }
+        public decimal? Rate { get; set; }
+        public decimal? Amount { get; set; }
+    }
+    #endregion
+
     #region Scheme
     public class Scheme_Search : BaseSearchEntity
     {

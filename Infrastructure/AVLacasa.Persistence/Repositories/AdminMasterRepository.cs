@@ -718,11 +718,15 @@ namespace AVLacasa.Persistence.Repositories
             DynamicParameters queryParameters = new DynamicParameters();
             queryParameters.Add("@Id", parameters.Id);
             queryParameters.Add("@ModelNumber", parameters.ModelNumber.SanitizeValue());
+            queryParameters.Add("@ProductCategoryId", parameters.ProductCategoryId);
             queryParameters.Add("@ProductTypeId", parameters.ProductTypeId);
             queryParameters.Add("@ThicknessId", parameters.ThicknessId);
+            queryParameters.Add("@OverAllSize", parameters.OverAllSize);
+            queryParameters.Add("@BowlSize", parameters.BowlSize);
             queryParameters.Add("@HSNCode", parameters.HSNCode);
             queryParameters.Add("@MRP", parameters.MRP);
             queryParameters.Add("@StandardSellPrice", parameters.StandardSellPrice);
+            queryParameters.Add("@WeightBox", parameters.WeightBox);
             queryParameters.Add("@IsActive", parameters.IsActive);
             queryParameters.Add("@UserId", _sessionManager.GetLoggedInUserId());
 

@@ -191,6 +191,83 @@ namespace AVLacasa.API.Controllers
 
         #endregion
 
+        #region Quotation 
+        [Route("[action]")]
+        [HttpPost]
+        public async Task<ResponseModel> SaveQuotation(Quotation_Request parameters)
+        {
+            int result = await _customerRepository.SaveQuotation(parameters);
+
+            if (result == (int)SaveOperationEnums.NoRecordExists)
+            {
+                _response.Message = "No record exists";
+            }
+            else if (result == (int)SaveOperationEnums.ReocrdExists)
+            {
+                _response.Message = "Record already exists";
+            }
+            else if (result == (int)SaveOperationEnums.NoResult)
+            {
+                _response.Message = "Something went wrong, please try again";
+            }
+            else
+            {
+                if (parameters.Id == 0)
+                {
+                    _response.Message = "Record Submitted successfully";
+                }
+                else
+                {
+                    _response.Message = "Record Updated successfully";
+                }
+
+                if(parameters.QuotationProducts != null && parameters.QuotationProducts.Count > 0)
+                {
+                    foreach (var product in parameters.QuotationProducts)
+                    {
+                        product.QuotationId = result;
+                        int resultProduct = await _customerRepository.SaveQuotationProduct(product);
+                    }
+                }
+            }
+
+            _response.Id = result;
+            return _response;
+
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        public async Task<ResponseModel> GetQuotationList(Quotation_Search parameters)
+        {
+            var objList = await _customerRepository.GetQuotationList(parameters);
+            _response.Data = objList.ToList();
+            _response.Total = parameters.Total;
+            return _response;
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        public async Task<ResponseModel> GetQuotationById(int Id)
+        {
+            if (Id <= 0)
+            {
+                _response.Message = "Id is required";
+            }
+            else
+            {
+                var vResultObj = await _customerRepository.GetQuotationById(Id);
+                if(vResultObj != null)
+                {
+                    var vQuotationProducts = await _customerRepository.GetQuotationProductById(vResultObj.Id);
+                    vResultObj.QuotationProducts = vQuotationProducts.ToList();
+                }
+                _response.Data = vResultObj;
+            }
+            return _response;
+        }
+        #endregion
+
         #region Scheme 
         [Route("[action]")]
         [HttpPost]

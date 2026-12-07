@@ -399,11 +399,15 @@ namespace AVLacasa.Application.Models
             productImages = new List<ProductImage_Request>();
         }
         public string? ModelNumber{ get; set; }
+        public int? ProductCategoryId { get; set; }
         public int? ProductTypeId { get; set; }
         public int? ThicknessId { get; set; }
+        public string? OverAllSize { get; set; }
+        public string? BowlSize { get; set; }
         public string? HSNCode { get; set; }
         public decimal? MRP { get; set; }
         public decimal? StandardSellPrice { get; set; }
+        public string? WeightBox { get; set; }
         public bool? IsActive { get; set; }
         public List<ProductAccessory_Request>? productAccessories { get; set; }
         public List<ProductImage_Request>? productImages { get; set; }
@@ -412,26 +416,36 @@ namespace AVLacasa.Application.Models
     public class ProductList_Response : BaseResponseEntity
     {
         public string? ModelNumber { get; set; }
+        public int? ProductCategoryId { get; set; }
+        public string? ProductCategoryName { get; set; }
         public int? ProductTypeId { get; set; }
         public string? ProductTypeName { get; set; }
         public int? ThicknessId { get; set; }
         public string? ThicknessName { get; set; }
+        public string? OverAllSize { get; set; }
+        public string? BowlSize { get; set; }
         public string? HSNCode { get; set; }
         public decimal? MRP { get; set; }
         public decimal? StandardSellPrice { get; set; }
+        public string? WeightBox { get; set; }
         public bool? IsActive { get; set; }
     }
 
     public class Product_Response : BaseResponseEntity
     {
         public string? ModelNumber { get; set; }
+        public int? ProductCategoryId { get; set; }
+        public string? ProductCategoryName { get; set; }
         public int? ProductTypeId { get; set; }
         public string? ProductTypeName { get; set; }
         public int? ThicknessId { get; set; }
         public string? ThicknessName { get; set; }
+        public string? OverAllSize { get; set; }
+        public string? BowlSize { get; set; }
         public string? HSNCode { get; set; }
         public decimal? MRP { get; set; }
         public decimal? StandardSellPrice { get; set; }
+        public string? WeightBox { get; set; }
         public bool? IsActive { get; set; }
         public List<ProductAccessory_Response>? productAccessories { get; set; }
         public List<ProductImage_Response>? productImages { get; set; }
@@ -512,6 +526,26 @@ namespace AVLacasa.Application.Models
         public decimal? MinQty { get; set; }
         public decimal? MaxQty { get; set; }
         public string? Remarks { get; set; }
+        public bool? IsActive { get; set; }
+    }
+
+    #endregion
+
+    #region Supplier Type
+
+    public class SupplierType_Search : BaseSearchEntity
+    {
+    }
+
+    public class SupplierType_Request : BaseEntity
+    {
+        public string? SupplierTypeName { get; set; }
+        public bool? IsActive { get; set; }
+    }
+
+    public class SupplierType_Response : BaseResponseEntity
+    {
+        public string? SupplierTypeName { get; set; }
         public bool? IsActive { get; set; }
     }
 

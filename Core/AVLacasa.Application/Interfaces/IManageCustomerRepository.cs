@@ -19,8 +19,12 @@ namespace AVLacasa.Application.Interfaces
         Task<int> SaveQuotation(Quotation_Request parameters);
         Task<IEnumerable<QuotationList_Response>> GetQuotationList(Quotation_Search parameters);
         Task<Quotation_Response?> GetQuotationById(int Id);
+
         Task<int> SaveQuotationProduct(QuotationProduct_Request parameters);
         Task<IEnumerable<QuotationProduct_Response>> GetQuotationProductById(int QuotationId);
+
+        Task<int> QuotationApproveNReject(Quotation_ApproveNReject parameters);
+        Task<IEnumerable<QuotationApprovalHistory_Response>> GetQuotationApprovalHistoryById(QuotationApprovalHistory_Search parameters);
         #endregion
 
         #region Scheme

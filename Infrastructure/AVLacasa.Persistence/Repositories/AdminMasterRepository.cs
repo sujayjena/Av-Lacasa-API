@@ -845,5 +845,198 @@ namespace AVLacasa.Persistence.Repositories
         }
 
         #endregion
+
+        #region Supplier Type   
+
+        public async Task<int> SaveSupplierType(SupplierType_Request parameters)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@Id", parameters.Id);
+            queryParameters.Add("@SupplierTypeName", parameters.SupplierTypeName.SanitizeValue());
+            queryParameters.Add("@IsActive", parameters.IsActive);
+            queryParameters.Add("@UserId", _sessionManager.GetLoggedInUserId());
+
+            return await SaveByStoredProcedure<int>("SaveSupplierType", queryParameters);
+        }
+
+        public async Task<IEnumerable<SupplierType_Response>> GetSupplierTypeList(SupplierType_Search parameters)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@SearchText", parameters.SearchText.SanitizeValue());
+            queryParameters.Add("@IsActive", parameters.IsActive);
+            queryParameters.Add("@PageNo", parameters.PageNo);
+            queryParameters.Add("@PageSize", parameters.PageSize);
+            queryParameters.Add("@Total", parameters.Total, null, System.Data.ParameterDirection.Output);
+            queryParameters.Add("@UserId", _sessionManager.GetLoggedInUserId());
+
+            var result = await ListByStoredProcedure<SupplierType_Response>("GetSupplierTypeList", queryParameters);
+            parameters.Total = queryParameters.Get<int>("Total");
+
+            return result;
+        }
+
+        public async Task<SupplierType_Response?> GetSupplierTypeById(long Id)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@Id", Id);
+            return (await ListByStoredProcedure<SupplierType_Response>("GetSupplierTypeById", queryParameters)).FirstOrDefault();
+        }
+
+        #endregion
+
+        #region Account Type   
+
+        public async Task<int> SaveAccountType(AccountType_Request parameters)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@Id", parameters.Id);
+            queryParameters.Add("@AccountTypeName", parameters.AccountTypeName.SanitizeValue());
+            queryParameters.Add("@IsActive", parameters.IsActive);
+            queryParameters.Add("@UserId", _sessionManager.GetLoggedInUserId());
+
+            return await SaveByStoredProcedure<int>("SaveAccountType", queryParameters);
+        }
+
+        public async Task<IEnumerable<AccountType_Response>> GetAccountTypeList(AccountType_Search parameters)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@SearchText", parameters.SearchText.SanitizeValue());
+            queryParameters.Add("@IsActive", parameters.IsActive);
+            queryParameters.Add("@PageNo", parameters.PageNo);
+            queryParameters.Add("@PageSize", parameters.PageSize);
+            queryParameters.Add("@Total", parameters.Total, null, System.Data.ParameterDirection.Output);
+            queryParameters.Add("@UserId", _sessionManager.GetLoggedInUserId());
+
+            var result = await ListByStoredProcedure<AccountType_Response>("GetAccountTypeList", queryParameters);
+            parameters.Total = queryParameters.Get<int>("Total");
+
+            return result;
+        }
+
+        public async Task<AccountType_Response?> GetAccountTypeById(long Id)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@Id", Id);
+            return (await ListByStoredProcedure<AccountType_Response>("GetAccountTypeById", queryParameters)).FirstOrDefault();
+        }
+
+        #endregion
+
+        #region Nature Business   
+
+        public async Task<int> SaveNatureBusiness(NatureBusiness_Request parameters)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@Id", parameters.Id);
+            queryParameters.Add("@NatureBusinessName", parameters.NatureBusinessName.SanitizeValue());
+            queryParameters.Add("@IsActive", parameters.IsActive);
+            queryParameters.Add("@UserId", _sessionManager.GetLoggedInUserId());
+
+            return await SaveByStoredProcedure<int>("SaveNatureBusiness", queryParameters);
+        }
+
+        public async Task<IEnumerable<NatureBusiness_Response>> GetNatureBusinessList(NatureBusiness_Search parameters)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@SearchText", parameters.SearchText.SanitizeValue());
+            queryParameters.Add("@IsActive", parameters.IsActive);
+            queryParameters.Add("@PageNo", parameters.PageNo);
+            queryParameters.Add("@PageSize", parameters.PageSize);
+            queryParameters.Add("@Total", parameters.Total, null, System.Data.ParameterDirection.Output);
+            queryParameters.Add("@UserId", _sessionManager.GetLoggedInUserId());
+
+            var result = await ListByStoredProcedure<NatureBusiness_Response>("GetNatureBusinessList", queryParameters);
+            parameters.Total = queryParameters.Get<int>("Total");
+
+            return result;
+        }
+
+        public async Task<NatureBusiness_Response?> GetNatureBusinessById(long Id)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@Id", Id);
+            return (await ListByStoredProcedure<NatureBusiness_Response>("GetNatureBusinessById", queryParameters)).FirstOrDefault();
+        }
+
+        #endregion
+
+        #region Supplier Material   
+
+        public async Task<int> SaveSupplierMaterial(SupplierMaterial_Request parameters)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@Id", parameters.Id);
+            queryParameters.Add("@MaterialNumber", parameters.MaterialNumber.SanitizeValue());
+            queryParameters.Add("@MaterialName", parameters.MaterialName);
+            queryParameters.Add("@ProductCategoryId", parameters.ProductCategoryId);
+            queryParameters.Add("@HSNCode", parameters.HSNCode);
+            queryParameters.Add("@IsActive", parameters.IsActive);
+            queryParameters.Add("@UserId", _sessionManager.GetLoggedInUserId());
+
+            return await SaveByStoredProcedure<int>("SaveSupplierMaterial", queryParameters);
+        }
+
+        public async Task<IEnumerable<SupplierMaterial_Response>> GetSupplierMaterialList(SupplierMaterial_Search parameters)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@SearchText", parameters.SearchText.SanitizeValue());
+            queryParameters.Add("@IsActive", parameters.IsActive);
+            queryParameters.Add("@PageNo", parameters.PageNo);
+            queryParameters.Add("@PageSize", parameters.PageSize);
+            queryParameters.Add("@Total", parameters.Total, null, System.Data.ParameterDirection.Output);
+            queryParameters.Add("@UserId", _sessionManager.GetLoggedInUserId());
+
+            var result = await ListByStoredProcedure<SupplierMaterial_Response>("GetSupplierMaterialList", queryParameters);
+            parameters.Total = queryParameters.Get<int>("Total");
+
+            return result;
+        }
+
+        public async Task<SupplierMaterial_Response?> GetSupplierMaterialById(long Id)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@Id", Id);
+            return (await ListByStoredProcedure<SupplierMaterial_Response>("GetSupplierMaterialById", queryParameters)).FirstOrDefault();
+        }
+
+        #endregion
+
+        #region Order Type   
+
+        public async Task<int> SaveOrderType(OrderType_Request parameters)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@Id", parameters.Id);
+            queryParameters.Add("@OrderTypeName", parameters.OrderTypeName.SanitizeValue());
+            queryParameters.Add("@IsActive", parameters.IsActive);
+            queryParameters.Add("@UserId", _sessionManager.GetLoggedInUserId());
+
+            return await SaveByStoredProcedure<int>("SaveOrderType", queryParameters);
+        }
+
+        public async Task<IEnumerable<OrderType_Response>> GetOrderTypeList(OrderType_Search parameters)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@SearchText", parameters.SearchText.SanitizeValue());
+            queryParameters.Add("@IsActive", parameters.IsActive);
+            queryParameters.Add("@PageNo", parameters.PageNo);
+            queryParameters.Add("@PageSize", parameters.PageSize);
+            queryParameters.Add("@Total", parameters.Total, null, System.Data.ParameterDirection.Output);
+            queryParameters.Add("@UserId", _sessionManager.GetLoggedInUserId());
+
+            var result = await ListByStoredProcedure<OrderType_Response>("GetOrderTypeList", queryParameters);
+            parameters.Total = queryParameters.Get<int>("Total");
+
+            return result;
+        }
+
+        public async Task<OrderType_Response?> GetOrderTypeById(long Id)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@Id", Id);
+            return (await ListByStoredProcedure<OrderType_Response>("GetOrderTypeById", queryParameters)).FirstOrDefault();
+        }
+
+        #endregion
     }
 }

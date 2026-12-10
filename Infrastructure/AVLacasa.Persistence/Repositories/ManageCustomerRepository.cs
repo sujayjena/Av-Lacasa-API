@@ -164,6 +164,26 @@ namespace AVLacasa.Persistence.Repositories
 
             return result;
         }
+
+        public async Task<int> QuotationApproveNReject(Quotation_ApproveNReject parameters)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+
+            queryParameters.Add("@Id", parameters.Id);
+            queryParameters.Add("@StatusId", parameters.StatusId);
+            queryParameters.Add("@Remarks", parameters.Remarks);
+            queryParameters.Add("@UserId", _sessionManager.GetLoggedInUserId());
+
+            return await SaveByStoredProcedure<int>("QuotationApproveNReject", queryParameters);
+        }
+        public async Task<IEnumerable<QuotationApprovalHistory_Response>> GetQuotationApprovalHistoryById(QuotationApprovalHistory_Search parameters)
+        {
+            DynamicParameters queryParameters = new DynamicParameters();
+            queryParameters.Add("@QuotationId", parameters.QuotationId);
+
+            var result = await ListByStoredProcedure<QuotationApprovalHistory_Response>("GetQuotationApprovalHistoryById", queryParameters);
+            return result;
+        }
         #endregion
 
         #region Scheme

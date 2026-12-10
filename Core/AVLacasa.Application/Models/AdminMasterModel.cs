@@ -550,4 +550,90 @@ namespace AVLacasa.Application.Models
     }
 
     #endregion
+
+    #region Account Type
+
+    public class AccountType_Search : BaseSearchEntity
+    {
+    }
+
+    public class AccountType_Request : BaseEntity
+    {
+        public string? AccountTypeName { get; set; }
+        public bool? IsActive { get; set; }
+    }
+
+    public class AccountType_Response : BaseResponseEntity
+    {
+        public string? AccountTypeName { get; set; }
+        public bool? IsActive { get; set; }
+    }
+
+    #endregion
+
+    #region Nature Business
+
+    public class NatureBusiness_Search : BaseSearchEntity
+    {
+    }
+
+    public class NatureBusiness_Request : BaseEntity
+    {
+        public string? NatureBusinessName { get; set; }
+        public bool? IsActive { get; set; }
+    }
+
+    public class NatureBusiness_Response : BaseResponseEntity
+    {
+        public string? NatureBusinessName { get; set; }
+        public bool? IsActive { get; set; }
+    }
+
+    #endregion
+
+    #region Supplier Material
+
+    public class SupplierMaterial_Search : BaseSearchEntity
+    {
+    }
+
+    public class SupplierMaterial_Request : BaseEntity
+    {
+        public string? MaterialNumber { get; set; }
+        public string? MaterialName { get; set; }
+        public int? ProductCategoryId { get; set; }
+        public string? HSNCode { get; set; }
+        public bool? IsActive { get; set; }
+    }
+
+    public class SupplierMaterial_Response : BaseResponseEntity
+    {
+       public string? MaterialNumber { get; set; }
+        public string? MaterialName { get; set; }
+        public int? ProductCategoryId { get; set; }
+        public string? ProductCategoryName { get; set; }
+        public string? HSNCode { get; set; } 
+        public bool? IsActive { get; set; }
+    }
+    #endregion
+
+    #region Order Type
+
+    public class OrderType_Search : BaseSearchEntity
+    {
+    }
+
+    public class OrderType_Request : BaseEntity
+    {
+        public string? OrderTypeName { get; set; }
+        public bool? IsActive { get; set; }
+    }
+
+    public class OrderType_Response : BaseResponseEntity
+    {
+        public string? OrderTypeName { get; set; }
+        public bool? IsActive { get; set; }
+    }
+
+    #endregion
 }

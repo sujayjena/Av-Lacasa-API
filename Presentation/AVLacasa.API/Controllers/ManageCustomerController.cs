@@ -266,6 +266,52 @@ namespace AVLacasa.API.Controllers
             }
             return _response;
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        public async Task<ResponseModel> QuotationApproveNReject(Quotation_ApproveNReject parameters)
+        {
+            if (parameters.Id <= 0)
+            {
+                _response.Message = "Id is required";
+            }
+            else
+            {
+                int results = await _customerRepository.QuotationApproveNReject(parameters);
+
+                if (results == (int)SaveOperationEnums.NoRecordExists)
+                {
+                    _response.Message = "No record exists";
+                }
+                else if (results == (int)SaveOperationEnums.ReocrdExists)
+                {
+                    _response.Message = "Record already exists";
+                }
+                else if (results == (int)SaveOperationEnums.NoResult)
+                {
+                    _response.Message = "Something went wrong, please try again";
+                }
+                else
+                {
+                    if(parameters.StatusId == 3)
+                        _response.Message = "Quotation Rejected successfully";
+                    else if (parameters.StatusId == 2)
+                        _response.Message = "Quotation Approved successfully";
+                }
+            }
+
+            return _response;
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        public async Task<ResponseModel> GetQuotationApprovalHistoryById(QuotationApprovalHistory_Search parameters)
+        {
+            IEnumerable<QuotationApprovalHistory_Response> lstQuotations = await _customerRepository.GetQuotationApprovalHistoryById(parameters);
+            _response.Data = lstQuotations.ToList();
+            _response.Total = parameters.Total;
+            return _response;
+        }
         #endregion
 
         #region Scheme 

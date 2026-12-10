@@ -216,6 +216,26 @@ namespace AVLacasa.Application.Models
         public decimal? Rate { get; set; }
         public decimal? Amount { get; set; }
     }
+    public class Quotation_ApproveNReject
+    {
+        public int? Id { get; set; }
+        public int? StatusId { get; set; }
+        public string? Remarks { get; set; }
+    }
+    public class QuotationApprovalHistory_Search : BaseSearchEntity
+    {
+        public int QuotationId { get; set; }
+    }
+
+    public class QuotationApprovalHistory_Response
+    {
+        public int? Id { get; set; }
+        public string? Remarks { get; set; }
+        public string? ApproveOrReject { get; set; }
+        public string? CreatorName { get; set; }
+        public long CreatedBy { get; set; }
+        public DateTime? CreatedDate { get; set; }
+    }
     #endregion
 
     #region Scheme

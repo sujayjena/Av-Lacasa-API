@@ -144,5 +144,35 @@ namespace AVLacasa.Application.Interfaces
         Task<IEnumerable<RequiredQty_Response>> GetRequiredQtyList(RequiredQty_Search parameters);
         Task<RequiredQty_Response?> GetRequiredQtyById(long Id);
         #endregion
+
+        #region Supplier Type
+        Task<int> SaveSupplierType(SupplierType_Request parameters);
+        Task<IEnumerable<SupplierType_Response>> GetSupplierTypeList(SupplierType_Search parameters);
+        Task<SupplierType_Response?> GetSupplierTypeById(long Id);
+        #endregion
+
+        #region Account Type
+        Task<int> SaveAccountType(AccountType_Request parameters);
+        Task<IEnumerable<AccountType_Response>> GetAccountTypeList(AccountType_Search parameters);
+        Task<AccountType_Response?> GetAccountTypeById(long Id);
+        #endregion
+
+        #region Nature Business
+        Task<int> SaveNatureBusiness(NatureBusiness_Request parameters);
+        Task<IEnumerable<NatureBusiness_Response>> GetNatureBusinessList(NatureBusiness_Search parameters);
+        Task<NatureBusiness_Response?> GetNatureBusinessById(long Id);
+        #endregion
+
+        #region Supplier Material
+        Task<int> SaveSupplierMaterial(SupplierMaterial_Request parameters);
+        Task<IEnumerable<SupplierMaterial_Response>> GetSupplierMaterialList(SupplierMaterial_Search parameters);
+        Task<SupplierMaterial_Response?> GetSupplierMaterialById(long Id);
+        #endregion
+
+        #region Order Type
+        Task<int> SaveOrderType(OrderType_Request parameters);
+        Task<IEnumerable<OrderType_Response>> GetOrderTypeList(OrderType_Search parameters);
+        Task<OrderType_Response?> GetOrderTypeById(long Id);
+        #endregion
     }
 }

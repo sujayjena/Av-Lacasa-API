@@ -43,6 +43,7 @@ namespace AVLacasa.Persistence
             services.AddScoped<IBillingAddressRepository, BillingAddressRepository>();
             services.AddScoped<IShippingAddressRepository, ShippingAddressRepository>();
             services.AddScoped<IManageSupplierRepository, ManageSupplierRepository>();
+            services.AddScoped<IManageOrderRepository, ManageOrderRepository>();
         }
     }
 }
